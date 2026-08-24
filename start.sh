@@ -32,6 +32,10 @@ if [[ -n "${COMPILATION_CONFIG:-}" ]]; then
   args+=(--compilation-config "$COMPILATION_CONFIG")
 fi
 
+if [[ -n "${QUANTIZATION:-}" ]]; then
+  args+=(--quantization "$QUANTIZATION")
+fi
+
 vllm "${args[@]}" &
 
 exec python3 -m uvicorn proxy:app --host 0.0.0.0 --port "${PORT:-8000}" --log-level info
