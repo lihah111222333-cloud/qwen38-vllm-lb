@@ -26,5 +26,5 @@ jobs:
           context: .
           platforms: linux/amd64
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/qwen38-vllm-lb:0.27.1-tunable
+          tags: ghcr.io/${{ github.repository_owner }}/qwen38-vllm-lb:0.27.1-throughput1
           labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}

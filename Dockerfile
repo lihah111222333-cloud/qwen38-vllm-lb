@@ -1,4 +1,6 @@
-FROM ghcr.io/lihah111222333-cloud/qwen38-vllm-lb:0.27.1
+FROM vllm/vllm-openai:v0.27.1
+
+RUN python3 -m pip install --no-cache-dir "fastokens>=0.2.0"
 
 WORKDIR /app
 COPY proxy.py start.sh /app/

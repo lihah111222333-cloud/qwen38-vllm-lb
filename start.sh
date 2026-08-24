@@ -2,6 +2,7 @@
 set -euo pipefail
 
 model_name="${MODEL_NAME:?MODEL_NAME is required}"
+export VLLM_USE_FASTOKENS="${VLLM_USE_FASTOKENS:-1}"
 
 args=(
   serve "$model_name"
@@ -13,6 +14,9 @@ args=(
   --gpu-memory-utilization "${GPU_MEMORY_UTILIZATION:-0.95}"
   --max-num-seqs "${MAX_NUM_SEQS:-4}"
   --max-num-batched-tokens "${MAX_NUM_BATCHED_TOKENS:-32768}"
+  --api-server-count "${API_SERVER_COUNT:-1}"
+  --performance-mode "${PERFORMANCE_MODE:-balanced}"
+  --optimization-level "${OPTIMIZATION_LEVEL:-2}"
   --enable-chunked-prefill
   --enable-prefix-caching
   --reasoning-parser qwen3
@@ -34,6 +38,10 @@ fi
 
 if [[ -n "${QUANTIZATION:-}" ]]; then
   args+=(--quantization "$QUANTIZATION")
+fi
+
+if [[ -n "${SCHEDULER_WATERMARK:-}" ]]; then
+  args+=(--watermark "$SCHEDULER_WATERMARK")
 fi
 
 vllm "${args[@]}" &
